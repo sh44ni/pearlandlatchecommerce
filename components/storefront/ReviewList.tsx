@@ -49,7 +49,7 @@ export default function ReviewList({ reviews, showProductInfo = false }: ReviewL
                                         <TooltipProvider>
                                             <Tooltip>
                                                 <TooltipTrigger asChild>
-                                                    <div className="flex items-center text-green-600 text-xs font-medium cursor-help bg-green-50 px-2 py-0.5 rounded-full">
+                                                    <div className="flex items-center text-[#1f2850] text-xs font-medium cursor-help bg-[#1f2850]/10 px-2 py-0.5 rounded-full">
                                                         <CheckCircle className="w-3 h-3 mr-1" />
                                                         Verified
                                                     </div>
@@ -94,9 +94,9 @@ export default function ReviewList({ reviews, showProductInfo = false }: ReviewL
                             )}
 
                             {review.adminReply && (
-                                <div className="bg-gray-50 border-l-4 border-green-800 p-4 rounded-r-md">
+                                <div className="bg-gray-50 border-l-4 border-[#1f2850] p-4 rounded-r-md">
                                     <div className="flex items-center mb-1">
-                                        <span className="font-semibold text-green-800 text-sm">Response from Store</span>
+                                        <span className="font-semibold text-[#1f2850] text-sm">Response from Store</span>
                                     </div>
                                     <p className="text-gray-600 text-sm">{review.adminReply}</p>
                                 </div>

@@ -86,14 +86,14 @@ export default function AdminLayout({
             {/* Mobile Menu Button */}
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-sidebar text-white rounded-lg"
+                className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-[#1f2850] text-white rounded-lg"
             >
                 {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
 
             {/* Sidebar */}
             <aside
-                className={`fixed top-0 left-0 z-40 h-screen w-60 bg-sidebar text-white transition-transform lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+                className={`fixed top-0 left-0 z-40 h-screen w-60 bg-[#1f2850] text-white transition-transform lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
                     }`}
             >
                 <div className="flex flex-col h-full">
@@ -102,7 +102,7 @@ export default function AdminLayout({
                         <Link href="/admin">
                             <Image
                                 src="/logo-footer.svg"
-                                alt="FootFits"
+                                alt="Pearl & Latch"
                                 width={148}
                                 height={34}
                                 priority

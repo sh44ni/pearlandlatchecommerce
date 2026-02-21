@@ -44,10 +44,10 @@ export default function AdminLoginPage() {
             <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
                 <div className="text-center mb-8">
                     <div className="inline-flex items-center justify-center space-x-3 mb-4">
-                        <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#284E3D' }}>
-                            <span className="font-bold text-2xl" style={{ color: '#DCAA2D' }}>F</span>
+                        <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#1f2850' }}>
+                            <span className="font-bold text-2xl" style={{ color: '#edcb6f' }}>P</span>
                         </div>
-                        <span className="text-3xl font-bold" style={{ color: '#284E3D' }}>footfits.pk</span>
+                        <span className="text-3xl font-bold" style={{ color: '#1f2850' }}>Pearl & Latch</span>
                     </div>
                     <h1 className="text-2xl font-bold text-gray-800">Admin Login</h1>
                     <p className="text-gray-600 mt-2">Sign in to access the admin panel</p>
@@ -69,8 +69,8 @@ export default function AdminLoginPage() {
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent text-gray-900"
-                            placeholder="main@footfits.pk"
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1f2850] focus:border-transparent text-gray-900"
+                            placeholder="admin@pearlandlatch.pk"
                         />
                     </div>
 
@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent text-gray-900"
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1f2850] focus:border-transparent text-gray-900"
                             placeholder="Enter your password"
                         />
                     </div>
@@ -93,17 +93,17 @@ export default function AdminLoginPage() {
                         disabled={isLoading}
                         className="w-full font-semibold py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-white text-base"
                         style={{
-                            backgroundColor: isLoading ? '#6B7280' : '#284E3D',
+                            backgroundColor: isLoading ? '#6B7280' : '#1f2850',
                             cursor: isLoading ? 'not-allowed' : 'pointer'
                         }}
                         onMouseEnter={(e) => {
                             if (!isLoading) {
-                                e.currentTarget.style.backgroundColor = '#1f3a2e';
+                                e.currentTarget.style.backgroundColor = '#151c38';
                             }
                         }}
                         onMouseLeave={(e) => {
                             if (!isLoading) {
-                                e.currentTarget.style.backgroundColor = '#284E3D';
+                                e.currentTarget.style.backgroundColor = '#1f2850';
                             }
                         }}
                     >

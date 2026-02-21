@@ -46,7 +46,7 @@ export default async function GlobalReviewsPage() {
     return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div className="text-center mb-12">
-                <h1 className="text-3xl font-bold text-[#284E3D] mb-4">Customer Reviews</h1>
+                <h1 className="text-3xl font-bold text-[#1f2850] mb-4">Customer Reviews</h1>
                 <p className="text-gray-600">See what our community is saying about their finds.</p>
             </div>
 

@@ -7,11 +7,11 @@ export default function WhatsAppWidget() {
     const [isOpen, setIsOpen] = useState(false);
     const [message, setMessage] = useState('');
 
-    const phoneNumber = '923132319987';
+    const phoneNumber = '923439056054';
 
     const handleSend = (e: React.FormEvent) => {
         e.preventDefault();
-        const text = encodeURIComponent(message || "Hi! I have a question about your products.");
+        const text = encodeURIComponent(message || "Hi! I have a question about your handbags.");
         window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
         setMessage('');
         setIsOpen(false);
@@ -29,7 +29,7 @@ export default function WhatsAppWidget() {
                                 <MessageCircle className="w-5 h-5 text-white" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-sm">FootFits Support</h3>
+                                <h3 className="font-bold text-sm">Pearl & Latch Support</h3>
                                 <p className="text-[10px] text-white/80">Typically replies instantly</p>
                             </div>
                         </div>

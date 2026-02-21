@@ -49,7 +49,7 @@ export default function ContactPage() {
         <div className="bg-gray-50 min-h-screen py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-12">
-                    <h1 className="text-4xl font-bold text-[#284E3D] mb-4">Get in Touch</h1>
+                    <h1 className="text-4xl font-bold text-[#1f2850] mb-4">Get in Touch</h1>
                     <p className="text-xl text-gray-600">We'd love to hear from you. Here's how you can reach us.</p>
                 </div>
 
@@ -57,36 +57,28 @@ export default function ContactPage() {
                     {/* Contact Info Cards */}
                     <div className="md:col-span-1 space-y-6">
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
-                            <div className="w-12 h-12 bg-green-50 text-[#284E3D] rounded-full flex items-center justify-center mx-auto mb-4">
+                            <div className="w-12 h-12 bg-blue-50 text-[#1f2850] rounded-full flex items-center justify-center mx-auto mb-4">
                                 <MessageCircle className="w-6 h-6" />
                             </div>
                             <h3 className="font-bold text-gray-900 mb-2">WhatsApp</h3>
                             <p className="text-gray-500 text-sm mb-4">Fastest response time</p>
-                            <a href="https://wa.me/923132319987" target="_blank" rel="noopener noreferrer" className="text-[#284E3D] font-semibold hover:underline">
-                                +92 313 2319987
+                            <a href="https://wa.me/923439056054" target="_blank" rel="noopener noreferrer" className="text-[#1f2850] font-semibold hover:underline">
+                                +92 343 9056054
                             </a>
                         </div>
 
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
-                            <div className="w-12 h-12 bg-green-50 text-[#284E3D] rounded-full flex items-center justify-center mx-auto mb-4">
+                            <div className="w-12 h-12 bg-blue-50 text-[#1f2850] rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Mail className="w-6 h-6" />
                             </div>
                             <h3 className="font-bold text-gray-900 mb-2">Email</h3>
                             <p className="text-gray-500 text-sm mb-4">For order inquiries</p>
-                            <a href="mailto:footfits.pk@gmail.com" className="text-[#284E3D] font-semibold hover:underline">
-                                footfits.pk@gmail.com
+                            <a href="mailto:pearlandlatchpk@gmail.com" className="text-[#1f2850] font-semibold hover:underline">
+                                pearlandlatchpk@gmail.com
                             </a>
                         </div>
 
-                        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
-                            <div className="w-12 h-12 bg-green-50 text-[#284E3D] rounded-full flex items-center justify-center mx-auto mb-4">
-                                <MapPin className="w-6 h-6" />
-                            </div>
-                            <h3 className="font-bold text-gray-900 mb-2">Office</h3>
-                            <p className="text-gray-500 text-sm">
-                                Suite 611, Anum Estate,<br />Shahrah-e-Faisal, Karachi
-                            </p>
-                        </div>
+
                     </div>
 
                     {/* Contact Form */}
@@ -103,7 +95,7 @@ export default function ContactPage() {
                                     <p className="text-green-700 mb-6">Thanks for reaching out. We will get back to you within 24 hours.</p>
                                     <button
                                         onClick={() => setStatus('idle')}
-                                        className="bg-[#284E3D] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#1e3a2d] transition-colors"
+                                        className="bg-[#1f2850] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#151c38] transition-colors"
                                     >
                                         Send another message
                                     </button>
@@ -126,7 +118,7 @@ export default function ContactPage() {
                                                 name="name"
                                                 required
                                                 disabled={status === 'submitting'}
-                                                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#284E3D] focus:ring-1 focus:ring-[#284E3D] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+                                                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1f2850] focus:ring-1 focus:ring-[#1f2850] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
                                                 placeholder="John Doe"
                                             />
                                         </div>
@@ -137,7 +129,7 @@ export default function ContactPage() {
                                                 id="phone"
                                                 name="phone"
                                                 disabled={status === 'submitting'}
-                                                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#284E3D] focus:ring-1 focus:ring-[#284E3D] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+                                                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1f2850] focus:ring-1 focus:ring-[#1f2850] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
                                                 placeholder="03XX XXXXXXX"
                                             />
                                         </div>
@@ -151,7 +143,7 @@ export default function ContactPage() {
                                             name="email"
                                             required
                                             disabled={status === 'submitting'}
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#284E3D] focus:ring-1 focus:ring-[#284E3D] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1f2850] focus:ring-1 focus:ring-[#1f2850] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
                                             placeholder="john@example.com"
                                         />
                                     </div>
@@ -162,10 +154,10 @@ export default function ContactPage() {
                                             id="subject"
                                             name="subject"
                                             disabled={status === 'submitting'}
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#284E3D] focus:ring-1 focus:ring-[#284E3D] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1f2850] focus:ring-1 focus:ring-[#1f2850] outline-none transition-all bg-gray-50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
                                         >
                                             <option value="Order Inquiry">Order Inquiry</option>
-                                            <option value="Return/Refund">Return/Refund</option>
+                                            <option value="Return/Refund">General Inquiry</option>
                                             <option value="Product Question">Product Question</option>
                                             <option value="Other">Other</option>
                                         </select>
@@ -179,7 +171,7 @@ export default function ContactPage() {
                                             rows={5}
                                             required
                                             disabled={status === 'submitting'}
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#284E3D] focus:ring-1 focus:ring-[#284E3D] outline-none transition-all bg-gray-50 focus:bg-white block disabled:opacity-60 disabled:cursor-not-allowed"
+                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1f2850] focus:ring-1 focus:ring-[#1f2850] outline-none transition-all bg-gray-50 focus:bg-white block disabled:opacity-60 disabled:cursor-not-allowed"
                                             placeholder="How can we help you?"
                                         ></textarea>
                                     </div>
@@ -187,7 +179,7 @@ export default function ContactPage() {
                                     <button
                                         type="submit"
                                         disabled={status === 'submitting'}
-                                        className="w-full bg-[#284E3D] text-white font-bold py-4 rounded-xl hover:bg-[#1e3a2d] transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                        className="w-full bg-[#1f2850] text-white font-bold py-4 rounded-xl hover:bg-[#151c38] transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                     >
                                         {status === 'submitting' ? (
                                             <>

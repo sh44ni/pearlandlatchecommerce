@@ -135,7 +135,7 @@ export default function ReviewForm({ productId, isOpen, onClose, onReviewSubmitt
                         <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
                             Cancel
                         </Button>
-                        <Button type="submit" className="bg-[#284E3D] hover:bg-[#1e3a2d]" disabled={isSubmitting}>
+                        <Button type="submit" className="bg-[#1f2850] hover:bg-[#151c38]" disabled={isSubmitting}>
                             {isSubmitting ? (
                                 <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

@@ -9,8 +9,8 @@ export default function StorefrontLayout({
 }) {
     return (
         <>
-            <div className="bg-[#284E3D] text-white text-center py-2 text-sm font-medium tracking-wide">
-                Free Delivery all over Pakistan - Limited Time Only
+            <div className="bg-[#1f2850] text-white text-center py-2 text-sm font-medium tracking-wide">
+                Free Delivery all over Pakistan - Shop Premium Handbags
             </div>
             <Navbar />
             <main className="min-h-screen">

@@ -49,19 +49,19 @@ export default async function FeaturedReviews() {
     return (
         <section className="pt-12 pb-8 bg-white relative overflow-hidden">
             {/* Decorative background element */}
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#284E3D]/10 to-transparent"></div>
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#1f2850]/10 to-transparent"></div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="text-center mb-10">
-                    <h2 className="text-2xl font-bold text-[#284E3D] tracking-tight mb-2">What Our Customers Say</h2>
-                    <div className="h-1 w-20 bg-[#284E3D] mx-auto rounded-full"></div>
+                    <h2 className="text-2xl font-bold text-[#1f2850] tracking-tight mb-2">What Our Customers Say</h2>
+                    <div className="h-1 w-20 bg-[#1f2850] mx-auto rounded-full"></div>
                 </div>
 
                 {reviews.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {reviews.map((review) => (
-                            <div key={review.id} className="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 border-t-4 border-t-[#284E3D] hover:-translate-y-1 transition-all duration-300 relative flex flex-col">
-                                <Quote className="absolute top-6 right-6 w-10 h-10 text-[#284E3D]/10" />
+                            <div key={review.id} className="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 border-t-4 border-t-[#1f2850] hover:-translate-y-1 transition-all duration-300 relative flex flex-col">
+                                <Quote className="absolute top-6 right-6 w-10 h-10 text-[#1f2850]/10" />
 
                                 <div className="flex items-center mb-4">
                                     {[...Array(5)].map((_, i) => (
@@ -76,13 +76,13 @@ export default async function FeaturedReviews() {
                                 <p className="text-gray-700 mb-6 line-clamp-4 italic flex-grow">"{review.comment}"</p>
 
                                 <div className="flex items-center mt-auto pt-4 border-t border-gray-50">
-                                    <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-[#284E3D] font-bold text-sm mr-3 flex-shrink-0">
+                                    <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-[#1f2850] font-bold text-sm mr-3 flex-shrink-0">
                                         {(review.user_name || 'A').charAt(0).toUpperCase()}
                                     </div>
                                     <div className="min-w-0">
                                         <p className="font-semibold text-gray-900 text-sm truncate">{review.user_name || 'Anonymous'}</p>
                                         {review.product_slug ? (
-                                            <Link href={`/product/${review.product_slug}`} className="text-xs text-[#284E3D] hover:underline block truncate max-w-[200px]">
+                                            <Link href={`/product/${review.product_slug}`} className="text-xs text-[#1f2850] hover:underline block truncate max-w-[200px]">
                                                 {review.product_name}
                                             </Link>
                                         ) : (
@@ -101,7 +101,7 @@ export default async function FeaturedReviews() {
             </div>
 
             <div className="flex justify-center gap-4 mt-8">
-                <Button asChild variant="outline" className="border-[#284E3D] text-[#284E3D] hover:bg-[#284E3D] hover:text-white">
+                <Button asChild variant="outline" className="border-[#1f2850] text-[#1f2850] hover:bg-[#1f2850] hover:text-white">
                     <Link href="/reviews">
                         See All Reviews
                     </Link>

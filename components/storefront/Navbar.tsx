@@ -46,8 +46,8 @@ export default function Navbar() {
                         {/* Logo */}
                         <Link href="/" className="flex items-center">
                             <Image
-                                src="/logo.svg"
-                                alt="footfits.pk"
+                                src="/logo-footer.svg"
+                                alt="Pearl and Latch"
                                 width={140}
                                 height={40}
                                 className="h-10 w-auto"

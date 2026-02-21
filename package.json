@@ -1,5 +1,5 @@
 {
-  "name": "footfits",
+  "name": "pearlandlatch",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,8 +13,6 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
-    "@react-email/components": "^1.0.7",
-    "@react-email/render": "^2.0.4",
     "@supabase/supabase-js": "^2.95.3",
     "@types/uuid": "^10.0.0",
     "@types/ws": "^8.18.1",
@@ -36,7 +34,6 @@
     "radix-ui": "^1.4.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "resend": "^6.9.2",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.4.1",
     "uuid": "^13.0.0",

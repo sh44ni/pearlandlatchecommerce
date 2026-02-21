@@ -4,26 +4,26 @@ import Image from 'next/image';
 
 export default function Footer() {
     return (
-        <footer className="bg-[#284E3D] text-white mt-0">
+        <footer className="bg-[#1f2850] text-[#edcb6f] mt-0">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 md:pb-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/20 text-center">
                     {/* Brand */}
-                    <div className="space-y-2 px-4 py-3 md:py-0 flex flex-col items-center">
+                    <div className="space-y-4 px-4 py-3 md:py-0 flex flex-col items-center">
                         <Image
-                            src="/logo-footer.svg"
-                            alt="footfits.pk"
+                            src="/logo.svg"
+                            alt="Pearl and Latch"
                             width={120}
                             height={34}
                             className="h-8 w-auto"
                         />
-                        <p className="text-xs text-gray-300">
-                            Authentic branded shoes from USA & Europe. Pre-loved & brand new at thrift prices.
+                        <p className="text-sm text-blue-100/80">
+                            Premium ladies handbags offering value and style.
                         </p>
                     </div>
 
                     {/* Column 2: Links */}
                     <div className="px-4 py-3 md:py-0">
-                        <h3 className="text-white font-semibold mb-2 text-sm">Quick Links</h3>
+                        <h3 className="text-[#edcb6f] font-semibold mb-2 text-sm">Quick Links</h3>
                         <ul className="space-y-1">
                             <li>
                                 <Link href="/shop" className="text-xs hover:text-white transition-colors">
@@ -45,36 +45,26 @@ export default function Footer() {
                                     FAQ
                                 </Link>
                             </li>
-                            <li>
-                                <Link href="/return-policy" className="text-xs hover:text-white transition-colors">
-                                    Return & Refund Policy
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/privacy-policy" className="text-xs hover:text-white transition-colors">
-                                    Privacy Policy
-                                </Link>
-                            </li>
                         </ul>
                     </div>
 
                     {/* Column 3: Socials Only */}
                     <div className="px-4 py-3 md:py-0 flex flex-col items-center justify-center">
-                        <h3 className="text-white font-semibold mb-2 text-sm">Follow Us</h3>
+                        <h3 className="text-[#edcb6f] font-semibold mb-2 text-sm">Follow Us</h3>
                         <div className="flex items-center space-x-4">
                             <a
-                                href="https://instagram.com/footfits.pk"
+                                href="https://instagram.com/pearlandlatch"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hover:text-white transition-colors p-2 bg-white/10 rounded-full"
+                                className="hover:text-blue-200 transition-colors p-2 bg-white/10 rounded-full"
                             >
                                 <Instagram className="w-5 h-5" />
                             </a>
                             <a
-                                href="https://facebook.com/footfits.pk"
+                                href="https://facebook.com/pearlandlatch"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hover:text-white transition-colors p-2 bg-white/10 rounded-full"
+                                className="hover:text-blue-200 transition-colors p-2 bg-white/10 rounded-full"
                             >
                                 <Facebook className="w-5 h-5" />
                             </a>
@@ -85,9 +75,9 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="border-t border-gray-700/50 mt-4 pt-4 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
                     <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
-                        <p className="text-gray-400">© 2025 footfits.pk. All rights reserved.</p>
-                        <span className="hidden md:inline text-gray-700">|</span>
-                        <p className="text-gray-500">
+                        <p className="text-blue-100/70">© 2025 Pearl & Latch. All rights reserved.</p>
+                        <span className="hidden md:inline text-blue-900">|</span>
+                        <p className="text-blue-100/50">
                             Powered by <a href="https://zenixa.pk" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">zenixa.pk</a>
                         </p>
                     </div>

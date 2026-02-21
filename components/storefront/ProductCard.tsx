@@ -14,7 +14,7 @@ interface ProductCardProps {
 }
 
 const conditionColors: Record<string, string> = {
-    'Brand New': 'bg-green-500',
+    'Brand New': 'bg-[#1f2850]',
     'Excellent': 'bg-blue-500',
     'Very Good': 'bg-yellow-500',
     'Good': 'bg-orange-500',
@@ -59,7 +59,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                     {/* Badges */}
                     <div className="absolute top-2 left-2 right-2 flex justify-between items-start">
                         {product.is_new && (
-                            <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">
+                            <span className="bg-[#1f2850] text-white text-xs font-bold px-2 py-1 rounded">
                                 NEW
                             </span>
                         )}

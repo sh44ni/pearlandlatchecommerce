@@ -35,7 +35,7 @@ export default function LeaveReviewButton() {
             <Button
                 onClick={handleOpenReview}
                 disabled={isLoading}
-                className="bg-[#284E3D] hover:bg-[#1e3a2d] text-white"
+                className="bg-[#1f2850] hover:bg-[#151c38] text-white"
             >
                 {isLoading ? (
                     'Loading...'

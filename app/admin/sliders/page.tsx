@@ -7,6 +7,7 @@ interface SliderRow { id: string; title: string; subtitle: string; cta_text: str
 export default function AdminSlidersPage() {
     const [sliders, setSliders] = useState<SliderRow[]>([]);
     const [loading, setLoading] = useState(true);
+    const [isSaving, setIsSaving] = useState(false);
     const [showForm, setShowForm] = useState(false);
     const [editId, setEditId] = useState<string | null>(null);
     const [form, setForm] = useState({ title: '', subtitle: '', cta_text: 'Shop Now', cta_link: '/shop', background_color: '#284E3D', image_url: '', sort_order: 0, is_active: true });
@@ -16,16 +17,16 @@ export default function AdminSlidersPage() {
 
     const save = async (e: React.FormEvent) => {
         e.preventDefault();
+        setIsSaving(true);
+        try {
+            let imageUrl = form.image_url;
 
-        let imageUrl = form.image_url;
+            // Handle file upload
+            const fileInput = (document.getElementById('slider-image-upload') as HTMLInputElement);
+            if (fileInput?.files?.length) {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
 
-        // Handle file upload
-        const fileInput = (document.getElementById('slider-image-upload') as HTMLInputElement);
-        if (fileInput?.files?.length) {
-            const formData = new FormData();
-            formData.append('file', fileInput.files[0]);
-
-            try {
                 const uploadRes = await fetch('/api/upload', {
                     method: 'POST',
                     body: formData,
@@ -38,27 +39,28 @@ export default function AdminSlidersPage() {
                     console.error('Upload failed');
                     return;
                 }
-            } catch (err) {
-                console.error('Upload error:', err);
-                return;
             }
+
+            const body = {
+                title: form.title || 'Banner',
+                subtitle: form.subtitle || 'Banner Subtitle',
+                cta_text: form.cta_text || 'Shop Now',
+                cta_link: form.cta_link || '/shop',
+                background_color: form.background_color || '#ffffff',
+                image_url: imageUrl,
+                sort_order: form.sort_order,
+                is_active: form.is_active
+            };
+
+            if (editId) await fetch(`/api/admin/sliders/${editId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            else await fetch('/api/admin/sliders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+            setShowForm(false); setEditId(null); load();
+        } catch (err) {
+            console.error('Save error:', err);
+        } finally {
+            setIsSaving(false);
         }
-
-        const body = {
-            title: form.title || 'Banner',
-            subtitle: form.subtitle || 'Banner Subtitle',
-            cta_text: form.cta_text || 'Shop Now',
-            cta_link: form.cta_link || '/shop',
-            background_color: form.background_color || '#ffffff',
-            image_url: imageUrl,
-            sort_order: form.sort_order,
-            is_active: form.is_active
-        };
-
-        if (editId) await fetch(`/api/admin/sliders/${editId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        else await fetch('/api/admin/sliders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-
-        setShowForm(false); setEditId(null); load();
     };
 
     const edit = (s: SliderRow) => { setEditId(s.id); setForm({ title: s.title, subtitle: s.subtitle, cta_text: s.cta_text, cta_link: s.cta_link, background_color: s.background_color, image_url: s.image_url, sort_order: s.sort_order, is_active: s.is_active }); setShowForm(true); };
@@ -68,7 +70,7 @@ export default function AdminSlidersPage() {
         <div>
             <div className="flex items-center justify-between mb-6">
                 <h1 className="text-3xl font-bold text-gray-800">Sliders</h1>
-                <button onClick={() => { setShowForm(true); setEditId(null); setForm({ title: '', subtitle: '', cta_text: '', cta_link: '/shop', background_color: '#ffffff', image_url: '', sort_order: 0, is_active: true }); }} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white font-medium" style={{ backgroundColor: '#284E3D' }}><Plus className="w-4 h-4" /> Add Slider</button>
+                <button onClick={() => { setShowForm(true); setEditId(null); setForm({ title: '', subtitle: '', cta_text: '', cta_link: '/shop', background_color: '#ffffff', image_url: '', sort_order: 0, is_active: true }); }} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white font-medium" style={{ backgroundColor: '#1f2850' }}><Plus className="w-4 h-4" /> Add Slider</button>
             </div>
             {showForm && (
                 <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
@@ -121,14 +123,17 @@ export default function AdminSlidersPage() {
                         </div>
 
                         <div className="flex gap-3 mt-4">
-                            <button type="submit" className="px-6 py-2 rounded-lg text-white" style={{ backgroundColor: '#284E3D' }}>{editId ? 'Update' : 'Create'}</button>
-                            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2 border rounded-lg text-gray-700">Cancel</button>
+                            <button type="submit" disabled={isSaving} className="px-6 py-2 rounded-lg text-white disabled:opacity-50 flex items-center gap-2" style={{ backgroundColor: '#1f2850' }}>
+                                {isSaving && <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin"></div>}
+                                {isSaving ? 'Saving...' : (editId ? 'Update' : 'Create')}
+                            </button>
+                            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2 border rounded-lg text-gray-700" disabled={isSaving}>Cancel</button>
                         </div>
                     </form>
                 </div>
             )}
             <div className="grid gap-4">
-                {loading ? <div className="py-16 text-center"><div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: '#284E3D' }}></div></div>
+                {loading ? <div className="py-16 text-center"><div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: '#1f2850' }}></div></div>
                     : sliders.length > 0 ? sliders.map(s => (
                         <div key={s.id} className="bg-white rounded-xl shadow-sm border p-4 flex items-center gap-4">
                             <div className="w-24 h-14 rounded-lg overflow-hidden flex-shrink-0" style={{ backgroundColor: s.background_color }}>
